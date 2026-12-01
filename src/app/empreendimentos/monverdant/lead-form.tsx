@@ -28,7 +28,7 @@ export function LeadForm() {
       campo("email") ? `Meu e-mail: ${campo("email")}` : "",
     ].filter(Boolean);
 
-    registrarContato("Mon'Verdant — visita", { Nome: campo("nome"), WhatsApp: campo("telefone"), "E-mail": campo("email"), Interesse: interesse }, linhas.join("\n"));
+    registrarContato("Mon'Verdant — visita", { Nome: campo("nome"), WhatsApp: campo("telefone"), "E-mail": campo("email"), Interesse: interesse }, linhas.join("\n"), "monverdant");
 
     window.open(
       `https://wa.me/${contato.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`,

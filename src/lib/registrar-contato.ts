@@ -34,10 +34,23 @@ function lerOrigem(): Partial<Origem> {
   }
 }
 
+/** Avisa o Google Tag Manager que um formulário foi enviado. Só o evento e a
+    página de origem: nunca nome, telefone ou e-mail. */
+function avisarTagManager(origem: string) {
+  const w = window as Window & { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: "lead_formulario", origem });
+}
+
+/**
+ * @param origemGtm  Se informado, quando o servidor confirmar que recebeu o
+ *   contato, avisa o Tag Manager com o evento "lead_formulario" e esta origem.
+ */
 export function registrarContato(
   formulario: string,
   campos: Record<string, string>,
-  mensagem: string
+  mensagem: string,
+  origemGtm?: string
 ) {
   try {
     registrarConversao("formulario", formulario);
@@ -56,7 +69,14 @@ export function registrarContato(
         mensagem,
         origem: { pagina: window.location.pathname, ...lerOrigem() },
       }),
-    }).catch(() => {});
+    })
+      .then(async (resposta) => {
+        // Só conta como enviado quando o servidor confirma ({ ok: true }).
+        if (!origemGtm || !resposta.ok) return;
+        const corpo = await resposta.json().catch(() => null);
+        if (corpo?.ok) avisarTagManager(origemGtm);
+      })
+      .catch(() => {});
   } catch {
     // Nunca impedir o WhatsApp por causa do registro.
   }

@@ -25,7 +25,7 @@ export function LeadForm() {
       campo("email") ? `Meu e-mail: ${campo("email")}` : "",
     ].filter(Boolean);
 
-    registrarContato("Upper Nest — simulação de financiamento", { Nome: campo("nome"), WhatsApp: campo("telefone"), "E-mail": campo("email") }, linhas.join("\n"));
+    registrarContato("Upper Nest — simulação de financiamento", { Nome: campo("nome"), WhatsApp: campo("telefone"), "E-mail": campo("email") }, linhas.join("\n"), "upper-nest");
 
     window.open(
       `https://wa.me/${contato.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`,

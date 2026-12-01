@@ -92,6 +92,11 @@ senhas). A lógica está em `src/lib/medicao.ts` e o aviso de cookies em
   18/11/2026: o contêiner também carrega o gtag do mesmo `GA_ID`, mas cada página
   continua gerando um só `page_view`. O envio paralelo para `www.google.com/g/collect`
   é normal do GA4 e não duplica visitas.
+- Evento `lead_formulario` para o GTM (`dataLayer.push({ event: "lead_formulario",
+  origem })`), só nos formulários "Quero ser contatado" (Upper Nest: `upper-nest`,
+  Mon'Verdant: `monverdant`). Disparado em `registrarContato` (quarto argumento)
+  apenas quando `/api/contato` responde `{ ok: true }`; nunca leva nome, telefone
+  ou e-mail. Se o envio de e-mail falhar, o evento não sai (o WhatsApp abre igual).
 
 ## Canal de Denúncias
 
